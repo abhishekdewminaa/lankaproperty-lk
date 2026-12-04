@@ -7,6 +7,7 @@ import { SRI_LANKA_DISTRICTS, getCitiesForDistrict } from '../data/locations';
 import { PropertyCard } from '../components/PropertyCard';
 import { DistrictCadastralExplorer } from '../components/DistrictCadastralExplorer';
 import { SeoHead } from '../components/SeoHead';
+import { SeasonalSnowfall } from '../components/SeasonalSnowfall';
 import { useCurrency } from '../context/CurrencyContext';
 import { advertisingPackageService, AdvertisedPackage } from '../services/advertisingPackageService';
 
@@ -293,7 +294,9 @@ export function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-white text-[#18251E] max-sm:[zoom:0.9]">
+    <>
+      <SeasonalSnowfall />
+      <div className="flex flex-col min-h-screen bg-white text-[#18251E] max-sm:[zoom:0.9]">
       <SeoHead
         title="LankaProperty.lk — Sri Lanka Real Estate: Land, Houses, Apartments, Hotels & Business Properties"
         description="Buy, sell, or rent verified land, houses, apartments, hotels, and commercial properties across all 25 districts of Sri Lanka."
@@ -1186,6 +1189,7 @@ export function HomePage() {
           </nav>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
