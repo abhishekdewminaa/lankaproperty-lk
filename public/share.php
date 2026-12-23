@@ -163,17 +163,42 @@ if (!empty($slug)) {
     <meta name="twitter:description" content="<?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="twitter:image" content="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>">
 
+    <!-- RealEstateListing Structured Data for Google Search & AI Crawlers -->
+    <script type="application/ld+json">
+    <?= json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'RealEstateListing',
+        'name' => $title,
+        'description' => $description,
+        'url' => $fullPropertyUrl,
+        'image' => $imageUrl,
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'LankaProperty.lk',
+            'url' => $baseUrl,
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+    </script>
+<?php
+$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$isCrawler = preg_match('/Googlebot|Bingbot|OAI-SearchBot|GPTBot|ClaudeBot|PerplexityBot|facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Discordbot|Applebot/i', $ua);
+if (!$isCrawler):
+?>
     <!-- Immediate Human Client-Side Redirect -->
     <script>
         window.location.replace(<?= json_encode($fullPropertyUrl) ?>);
     </script>
     <meta http-equiv="refresh" content="0;url=<?= htmlspecialchars($fullPropertyUrl, ENT_QUOTES, 'UTF-8') ?>">
+<?php endif; ?>
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAFBF9; color: #103D2C; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;">
-    <div style="text-align: center; max-width: 480px; padding: 24px;">
-        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Opening LankaProperty.lk...</h2>
-        <p style="font-size: 14px; color: #5F6B63; margin-bottom: 16px;"><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></p>
-        <a href="<?= htmlspecialchars($fullPropertyUrl, ENT_QUOTES, 'UTF-8') ?>" style="display: inline-block; background: #176B45; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: 600;">Click here if not redirected automatically →</a>
-    </div>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAFBF9; color: #103D2C; margin: 0; padding: 32px;">
+    <main style="max-width: 720px; margin: 0 auto;">
+        <article>
+            <h1 style="font-size: 26px; font-weight: 800; margin-bottom: 12px;"><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></h1>
+            <img src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>" style="width: 100%; max-height: 420px; object-fit: cover; border-radius: 4px; margin-bottom: 16px;" />
+            <p style="font-size: 15px; line-height: 1.6; color: #2F3E35; margin-bottom: 20px;"><?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?></p>
+            <a href="<?= htmlspecialchars($fullPropertyUrl, ENT_QUOTES, 'UTF-8') ?>" style="display: inline-block; background: #176B45; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: 600;">View Full Property Listing on LankaProperty.lk →</a>
+        </article>
+    </main>
 </body>
 </html>
