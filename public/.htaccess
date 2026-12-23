@@ -11,6 +11,9 @@
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Dynamic XML Sitemap: Serve live Supabase published properties + static routes at /sitemap.xml
+  RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+
   # Serve Markdown representation when AI agents explicitly request Accept: text/markdown
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^$ /llms.md [L]
