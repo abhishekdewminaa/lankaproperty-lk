@@ -24,13 +24,25 @@
   RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|WhatsApp|Twitterbot|Pinterest|Google.*snippet|LinkedInBot|TelegramBot|Discordbot|Applebot) [NC]
   RewriteRule ^(properties|property)/([^/]+)/?$ /share.php?slug=$2 [L,QSA]
 
-  # SPA Fallback: Route all client-side paths to index.html
+  # Return real HTTP 404 for unknown paths outside valid SPA routes
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !^/(properties|property|developments|wanted|advertising-packages|list-property|districts|district|saved|compare|about|contact|terms|auth|owner|agent|admin)(/|$) [NC]
+  RewriteRule ^ - [R=404,L]
+
+  # SPA Fallback: Route all valid client-side paths to index.html
   RewriteRule ^ index.html [L]
 </IfModule>
 
+ErrorDocument 404 /index.html
+
+# Serve llms.txt & llms-full.txt as text/markdown for AI agents
+<FilesMatch "^llms(-full)?\.txt$">
+  ForceType "text/markdown; charset=utf-8"
+</FilesMatch>
+
 # Hardened Security & Edge Caching Headers
 <IfModule mod_headers.c>
-  Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\""
+  Header add Link '</llms.txt>; rel="alternate"; type="text/markdown"'
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-XSS-Protection "1; mode=block"
