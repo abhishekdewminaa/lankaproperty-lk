@@ -13,6 +13,7 @@ import { LaunchSplash } from './components/LaunchSplash';
 import { SuperAdminSecurityModal } from './components/SuperAdminSecurityModal';
 import { SeoHead } from './components/SeoHead';
 import { superAdminSecurityService } from './services/superAdminSecurityService';
+import { trackPageView } from './utils/analytics';
 
 // Code-split pages for high-speed initial bundle performance
 const DistrictDetailPage = lazy(() =>
@@ -65,9 +66,11 @@ export default function App() {
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() => superAdminSecurityService.isAuthenticated());
 
-  // Scroll to top on route change
+  // Scroll to top & track GA4 SPA pageview on route change (skips /admin automatically)
   useEffect(() => {
     window.scrollTo(0, 0);
+    const fullPath = `${pathname}${window.location.search || ''}`;
+    trackPageView(fullPath);
   }, [pathname]);
 
   // Subscribe to Superadmin authentication status changes

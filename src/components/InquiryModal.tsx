@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { InquiryFormData } from '../types/property';
 import { inquiryService } from '../services/inquiryService';
 import { normalizeSriLankaWhatsApp } from '../utils/formatters';
+import { trackEvent } from '../utils/analytics';
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -64,6 +65,9 @@ export function InquiryModal({
     setIsSubmitting(false);
 
     if (result.success) {
+      trackEvent('inquiry_submit', {
+        property_title: propertyTitle,
+      });
       setSubmissionFeedback(result.message);
       setSubmitted(true);
     } else {

@@ -12,6 +12,7 @@ import { InquiryModal } from '../components/InquiryModal';
 import { PropertyCard } from '../components/PropertyCard';
 import { SeoHead } from '../components/SeoHead';
 import { normalizeSriLankaWhatsApp } from '../utils/formatters';
+import { trackEvent } from '../utils/analytics';
 
 interface PropertyDetailPageProps {
   slug: string;
@@ -334,6 +335,13 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
       setInquiryModalOpen(true);
       return;
     }
+    trackEvent('whatsapp_click', {
+      property_id: property.id,
+      property_title: cleanTitle,
+      district: property.location.district,
+      property_type: property.type,
+      purpose: property.purpose,
+    });
     const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
     const message =
       cleanTitle && pageUrl
@@ -1052,6 +1060,13 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
               {sellerDisplayPhone && (
                 <a
                   href={`tel:${sellerDisplayPhone.replace(/[^0-9+]/g, '')}`}
+                  onClick={() =>
+                    trackEvent('call_click', {
+                      property_id: property.id,
+                      property_title: cleanTitle,
+                      district: property.location.district,
+                    })
+                  }
                   className="block w-full py-2.5 px-4 border border-[#DDE5DF] bg-white text-[#18251E] hover:border-[#103D2C] font-bold text-xs uppercase tracking-wider rounded-[3px] transition-colors text-center"
                 >
                   Call {sellerDisplayPhone}
