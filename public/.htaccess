@@ -33,7 +33,7 @@
 
   # Return real HTTP 404 for unknown paths outside valid SPA routes
   RewriteCond %{REQUEST_URI} !^/$
-  RewriteCond %{REQUEST_URI} !^/(properties|property|developments|wanted|advertising-packages|list-property|districts|district|saved|compare|about|contact|terms|auth|owner|agent|admin)(/|$) [NC]
+  RewriteCond %{REQUEST_URI} !^/(properties|property|developments|wanted|wanted-properties|advertising-packages|list-property|districts|district|saved|compare|about|contact|privacy-policy|terms|auth|owner|agent|admin)(/|$) [NC]
   RewriteRule ^ - [R=404,L]
 
   # SPA Fallback: Route all valid client-side paths to index.html

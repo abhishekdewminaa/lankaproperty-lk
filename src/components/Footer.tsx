@@ -188,9 +188,18 @@ export function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A3B8AD]">
           <p>© {new Date().getFullYear()} LankaProperty.lk. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
-            <span>Sri Lanka Real Estate Marketplace</span>
-            <span>|</span>
-            <span>All 25 Districts</span>
+            <a href="/about" onClick={(e) => handleLinkClick(e, '/about')} className="hover:text-white transition-colors">
+              About Us
+            </a>
+            <a href="/contact" onClick={(e) => handleLinkClick(e, '/contact')} className="hover:text-white transition-colors">
+              Contact Us
+            </a>
+            <a href="/privacy-policy" onClick={(e) => handleLinkClick(e, '/privacy-policy')} className="hover:text-white transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/terms" onClick={(e) => handleLinkClick(e, '/terms')} className="hover:text-white transition-colors">
+              Terms of Service
+            </a>
           </div>
         </div>
       </div>

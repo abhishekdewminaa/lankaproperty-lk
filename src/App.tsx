@@ -4,6 +4,7 @@ import { useRouter } from './hooks/useRouter';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { LegalInfoPage } from './pages/LegalInfoPage';
 import { PropertiesPage } from './pages/PropertiesPage';
 import { PropertyDetailPage } from './pages/PropertyDetailPage';
 import { CurrencyProvider } from './context/CurrencyContext';
@@ -273,6 +274,12 @@ export default function App() {
         </>
       );
     }
+
+    // Legal & Business Information Pages (AdSense & SEO Compliance)
+    if (pathname === '/about') return <LegalInfoPage page="about" />;
+    if (pathname === '/contact') return <LegalInfoPage page="contact" />;
+    if (pathname === '/privacy-policy') return <LegalInfoPage page="privacy-policy" />;
+    if (pathname === '/terms') return <LegalInfoPage page="terms" />;
 
     // Fallback 404
     return (
