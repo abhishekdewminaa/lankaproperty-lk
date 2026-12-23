@@ -72,7 +72,16 @@ export function LegalInfoPage({ page }: LegalInfoPageProps) {
               </p>
               <h2 className="text-lg font-bold text-[#103D2C] pt-2">Leadership &amp; Verification</h2>
               <p>
-                Managed by <strong>Mr. Lalith Ranatunga</strong> (CEO of LankaProperty) and our advisory team, every featured listing is reviewed for accurate location, extent, and contact verification before publication.
+                Managed by{' '}
+                <a
+                  href="https://lk.linkedin.com/in/lalithranatunga"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#103D2C] underline hover:text-[#176B45]"
+                >
+                  Mr. Lalith Ranatunga
+                </a>{' '}
+                (CEO &amp; Founder of LankaProperty) and our advisory team, every featured listing is reviewed for accurate location, extent, and contact verification before publication.
               </p>
             </div>
           )}
