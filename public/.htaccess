@@ -27,6 +27,10 @@
   RewriteCond %{HTTP_USER_AGENT} (Googlebot|Bingbot|OAI-SearchBot|GPTBot|ClaudeBot|PerplexityBot|facebookexternalhit|WhatsApp|Twitterbot|Pinterest|Google.*snippet|LinkedInBot|TelegramBot|Discordbot|Applebot) [NC]
   RewriteRule ^(properties|property)/([^/]+)/?$ /share.php?slug=$2 [L,QSA]
 
+  # Search, AI & Social Crawlers: Server-rendered SEO landing pages for all 25 Sri Lanka districts
+  RewriteCond %{HTTP_USER_AGENT} (Googlebot|Bingbot|OAI-SearchBot|GPTBot|ClaudeBot|PerplexityBot|facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Discordbot|Applebot) [NC]
+  RewriteRule ^districts?/([^/]+)/?$ /district-seo.php?district=$1 [L,QSA]
+
   # Return real HTTP 404 for unknown paths outside valid SPA routes
   RewriteCond %{REQUEST_URI} !^/$
   RewriteCond %{REQUEST_URI} !^/(properties|property|developments|wanted|advertising-packages|list-property|districts|district|saved|compare|about|contact|terms|auth|owner|agent|admin)(/|$) [NC]

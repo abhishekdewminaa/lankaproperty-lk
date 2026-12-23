@@ -298,8 +298,8 @@ export function HomePage() {
       <SeasonalSnowfall />
       <div className="flex flex-col min-h-screen bg-white text-[#18251E] max-sm:[zoom:0.9]">
       <SeoHead
-        title="LankaProperty.lk — Sri Lanka Real Estate: Land, Houses, Apartments, Hotels & Business Properties"
-        description="Buy, sell, or rent verified land, houses, apartments, hotels, and commercial properties across all 25 districts of Sri Lanka."
+        title="LankaProperty.lk | Land, Houses & Property in Sri Lanka"
+        description="Buy, sell, or rent verified land, houses, villas, apartments & commercial properties across Colombo, Kandy, Galle & all 25 districts of Sri Lanka."
         canonicalPath="/"
         jsonLd={[
           {

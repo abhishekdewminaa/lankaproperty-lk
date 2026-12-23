@@ -1,8 +1,15 @@
+import React from 'react';
 import { useRouter } from '../hooks/useRouter';
 import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   const { navigate } = useRouter();
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(to);
+  };
 
   return (
     <footer className="bg-[#103D2C] text-[#E8F3EC] border-t border-[#176B45]/40 pt-14 pb-10">
@@ -11,7 +18,9 @@ export function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div>
-              <BrandLogo variant="dark" />
+              <a href="/" onClick={(e) => handleLinkClick(e, '/')} aria-label="LankaProperty.lk Home">
+                <BrandLogo variant="dark" />
+              </a>
             </div>
             <p className="text-sm text-[#A3B8AD] leading-relaxed max-w-sm">
               Sri Lanka’s property marketplace for buying, selling, and renting land, houses, apartments, hotels, and business properties across all 25 districts.
@@ -23,44 +32,49 @@ export function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Property Categories</h4>
             <ul className="space-y-2 text-sm text-[#A3B8AD]">
               <li>
-                <button
-                  onClick={() => navigate('/properties?type=land')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/properties?type=land"
+                  onClick={(e) => handleLinkClick(e, '/properties?type=land')}
+                  className="hover:text-white transition-colors"
                 >
                   Land for Sale
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?type=house')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/properties?type=house"
+                  onClick={(e) => handleLinkClick(e, '/properties?type=house')}
+                  className="hover:text-white transition-colors"
                 >
-                  Houses for Sale & Rent
-                </button>
+                  Houses for Sale &amp; Rent
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?type=apartment')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/properties?type=apartment"
+                  onClick={(e) => handleLinkClick(e, '/properties?type=apartment')}
+                  className="hover:text-white transition-colors"
                 >
                   Apartments
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?type=hotel')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/properties?type=hotel"
+                  onClick={(e) => handleLinkClick(e, '/properties?type=hotel')}
+                  className="hover:text-white transition-colors"
                 >
-                  Hotels & Resorts
-                </button>
+                  Hotels &amp; Resorts
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?type=business')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/properties?type=business"
+                  onClick={(e) => handleLinkClick(e, '/properties?type=business')}
+                  className="hover:text-white transition-colors"
                 >
-                  Business & Commercial
-                </button>
+                  Business &amp; Commercial
+                </a>
               </li>
             </ul>
           </div>
@@ -70,48 +84,49 @@ export function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Popular Districts</h4>
             <ul className="space-y-2 text-sm text-[#A3B8AD]">
               <li>
-                <button
-                  onClick={() => navigate('/properties?district=Colombo')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/districts/colombo"
+                  onClick={(e) => handleLinkClick(e, '/districts/colombo')}
+                  className="hover:text-white transition-colors"
                 >
                   Colombo District
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?district=Gampaha')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/districts/gampaha"
+                  onClick={(e) => handleLinkClick(e, '/districts/gampaha')}
+                  className="hover:text-white transition-colors"
                 >
                   Gampaha District
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?district=Galle')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/districts/galle"
+                  onClick={(e) => handleLinkClick(e, '/districts/galle')}
+                  className="hover:text-white transition-colors"
                 >
                   Galle District
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/properties?district=Kandy')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/districts/kandy"
+                  onClick={(e) => handleLinkClick(e, '/districts/kandy')}
+                  className="hover:text-white transition-colors"
                 >
                   Kandy District
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => {
-                    navigate('/#district-directory');
-                    const el = document.getElementById('district-directory');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="text-[#9FE3B8] font-semibold hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/districts"
+                  onClick={(e) => handleLinkClick(e, '/districts')}
+                  className="text-[#9FE3B8] font-semibold hover:text-white transition-colors"
                 >
                   Browse All 25 Districts
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -121,44 +136,49 @@ export function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Quick Links</h4>
             <ul className="space-y-2 text-sm text-[#A3B8AD]">
               <li>
-                <button
-                  onClick={() => navigate('/developments')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/developments"
+                  onClick={(e) => handleLinkClick(e, '/developments')}
+                  className="hover:text-white transition-colors"
                 >
                   New Developments
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/wanted-properties')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/wanted-properties"
+                  onClick={(e) => handleLinkClick(e, '/wanted-properties')}
+                  className="hover:text-white transition-colors"
                 >
                   Wanted Properties
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/saved')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/saved"
+                  onClick={(e) => handleLinkClick(e, '/saved')}
+                  className="hover:text-white transition-colors"
                 >
                   Saved Properties
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/advertising-packages')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/advertising-packages"
+                  onClick={(e) => handleLinkClick(e, '/advertising-packages')}
+                  className="hover:text-white transition-colors"
                 >
                   Advertising Packages
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/list-property')}
-                  className="text-[#9FE3B8] hover:text-white font-semibold transition-colors cursor-pointer"
+                <a
+                  href="/list-property"
+                  onClick={(e) => handleLinkClick(e, '/list-property')}
+                  className="text-[#9FE3B8] hover:text-white font-semibold transition-colors"
                 >
                   Post Your Property Free
-                </button>
+                </a>
               </li>
             </ul>
           </div>

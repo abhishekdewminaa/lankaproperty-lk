@@ -1,11 +1,23 @@
 {
   "name": "LankaProperty.lk — Sri Lanka Real Estate Marketplace",
-  "short_name": "LankaProperty",
-  "description": "Sri Lanka's institutional property marketplace for houses, luxury coastal villas, apartments, land plots, and new developments across all 25 districts.",
+  "short_name": "LankaProperty.lk",
+  "description": "Buy, sell, or rent verified land, houses, villas, apartments, hotels, and commercial properties across all 25 districts of Sri Lanka.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAFBF9",
   "theme_color": "#103D2C",
-  "lang": "en-LK",
-  "categories": ["business", "finance", "lifestyle"]
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

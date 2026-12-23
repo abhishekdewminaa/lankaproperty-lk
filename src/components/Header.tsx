@@ -150,19 +150,30 @@ export function Header({ isHomePage = false }: HeaderProps) {
       >
         <div className="max-w-[1440px] w-full h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-4">
           {/* Left: Brand Wordmark */}
-          <button
-            onClick={() => handleNav('/')}
+          <a
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              handleNav('/');
+            }}
+            aria-label="LankaProperty.lk Home"
             className="flex items-center text-left focus-visible:outline-2 focus-visible:outline-[#176B45] rounded-[2px] cursor-pointer shrink-0"
           >
             <BrandLogo variant={isHomePage ? 'dark' : 'light'} isCompact={isScrolled} />
-          </button>
+          </a>
 
           {/* Centre: Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[13px] font-semibold shrink-0">
+          <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[13px] font-semibold shrink-0">
             {navLinks.map((link) => (
-              <button
+              <a
                 key={link.label}
-                onClick={() => handleNav(link.href)}
+                href={link.href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  handleNav(link.href);
+                }}
                 className={`relative py-1 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#176B45] ${
                   link.isActive
                     ? isHomePage
@@ -183,7 +194,7 @@ export function Header({ isHomePage = false }: HeaderProps) {
                     }`}
                   />
                 )}
-              </button>
+              </a>
             ))}
           </nav>
 
