@@ -2,6 +2,7 @@
 # Official Property Marketplace covering all 25 Districts of Sri Lanka
 
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Allow: /properties
 Allow: /developments

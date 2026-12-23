@@ -11,6 +11,10 @@
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Serve Markdown representation when AI agents explicitly request Accept: text/markdown
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /llms.txt [L]
+
   # Serve existing files and directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -26,6 +30,7 @@
 
 # Hardened Security & Edge Caching Headers
 <IfModule mod_headers.c>
+  Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\""
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-XSS-Protection "1; mode=block"
