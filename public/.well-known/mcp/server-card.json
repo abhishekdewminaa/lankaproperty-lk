@@ -1,27 +1,35 @@
 {
+  "protocolVersion": "2025-06-18",
   "serverInfo": {
     "name": "lankaproperty-lk",
     "version": "1.0.0",
     "title": "LankaProperty.lk Real Estate Marketplace",
     "description": "Sri Lanka property discovery covering all 25 districts — houses, villas, apartments, land plots, and commercial properties."
   },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://lankaproperty.lk/api/mcp"
+  },
   "websiteUrl": "https://lankaproperty.lk/",
   "documentationUrl": "https://lankaproperty.lk/llms.txt",
   "capabilities": {
-    "tools": [
-      {
-        "name": "search_properties",
-        "description": "Search Sri Lanka real estate listings on LankaProperty.lk by purpose (buy, rent, land), property type, district, or keyword.",
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "purpose": { "type": "string", "enum": ["buy", "rent", "land"] },
-            "type": { "type": "string", "enum": ["land", "house", "apartment", "hotel", "business"] },
-            "district": { "type": "string" },
-            "q": { "type": "string" }
-          }
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search_properties",
+      "description": "Search Sri Lanka real estate listings on LankaProperty.lk by purpose (buy, rent, land), property type, district, or keyword.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "purpose": { "type": "string", "enum": ["buy", "rent", "land"] },
+          "type": { "type": "string", "enum": ["land", "house", "apartment", "hotel", "business"] },
+          "district": { "type": "string" },
+          "q": { "type": "string" }
         }
       }
-    ]
-  }
+    }
+  ]
 }

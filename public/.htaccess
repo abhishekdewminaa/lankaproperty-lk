@@ -13,7 +13,7 @@
 
   # Serve Markdown representation when AI agents explicitly request Accept: text/markdown
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
-  RewriteRule ^$ /llms.txt [L]
+  RewriteRule ^$ /llms.md [L]
 
   # Serve existing files and directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -35,7 +35,8 @@
 
 ErrorDocument 404 /index.html
 
-# Serve llms.txt & llms-full.txt as text/markdown for AI agents
+# Serve Markdown files as text/markdown for AI agents
+AddType "text/markdown; charset=utf-8" .md
 <FilesMatch "^llms(-full)?\.txt$">
   ForceType "text/markdown; charset=utf-8"
 </FilesMatch>
